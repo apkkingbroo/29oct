@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Apkmodderkings • Minimal V4 - Dark Emerald</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#0f172a; --paper:#1e293b; --ink:#f1f5f9; --muted:#94a3b8;
+  --accent:#10b981; --accent-2:#0ea5e9; --danger:#ef4444;
+  --ring:0 0 0 3px rgba(16,185,129,.18);
+  --shadow-1:0 6px 18px rgba(0,0,0,.3); --shadow-2:0 12px 28px rgba(0,0,0,.45);
+  --r-lg:14px; --r-md:10px; --r-sm:8px; --gap:16px; --btn-h:46px;
+  --card-w:168px; --title:24px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',system-ui; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.bg{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(241,245,249,.03) 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(0deg ,rgba(241,245,249,.03) 1px, transparent 1px) 0 0/22px 22px,
+    radial-gradient(800px 560px at 120% -10%, rgba(16,185,129,.1), transparent 55%),
+    radial-gradient(800px 560px at -20% 110%, rgba(14,165,233,.1), transparent 55%);
+}
+.wrap{position:relative; z-index:1; width:100%; max-width:980px; margin:0 auto; padding:18px 14px 24px;}
+.top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;}
+.brand{display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--paper); border-radius:var(--r-lg); box-shadow:var(--shadow-1);}
+.brand img{width:44px; height:44px; border-radius:var(--r-md);}
+.brand h1{margin:0; font-size:var(--title); font-weight:900;}
+.actions{display:flex; align-items:center; gap:10px;}
+.chip{height:38px; padding:0 12px; display:inline-flex; align-items:center; gap:8px; background:var(--paper); border-radius:999px; border:1px solid #334155; color:var(--muted); font-weight:800; font-size:12px; cursor:pointer;}
+.chip .dot{width:14px; height:14px; border-radius:50%; background:var(--accent);}
+.toolbar{display:flex; align-items:center; gap:12px; margin:12px 0 10px; flex-wrap:wrap;}
+.search{flex:1 1 320px; display:flex; align-items:center; gap:10px; background:var(--paper); border-radius:var(--r-lg); box-shadow:var(--shadow-1); padding:10px 14px;}
+.search input{border:none; outline:none; width:100%; font-size:14px; background:transparent; color:var(--ink);}
+.btn{height:var(--btn-h); padding:0 16px; border:none; cursor:pointer; border-radius:var(--r-lg); font-weight:800; letter-spacing:.3px; background:var(--accent); color:var(--bg); box-shadow:var(--shadow-1);}
+.btn.ghost{background:var(--paper); color:var(--ink); border:1px solid #334155}
+.pill{padding:8px 12px; border-radius:999px; background:var(--paper); box-shadow:var(--shadow-1); font-size:12px; font-weight:900; color:var(--accent)}
+.grid{display:grid; gap:var(--gap); grid-template-columns:repeat(auto-fill,minmax(var(--card-w),1fr)); margin-top:10px;}
+.card{background:var(--paper); border-radius:var(--r-lg); box-shadow:var(--shadow-1); padding:16px 14px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer;}
+.icon{width:66px; height:66px; border-radius:var(--r-md);}
+.card-title{text-align:center; font-size:15px; font-weight:900; color:var(--ink)}
+.badge{padding:6px 10px; font-size:11px; font-weight:900; color:#10b981; background:rgba(16,185,129,.1); border-radius:999px}
+.cta{display:flex; justify-content:center; margin:18px 0 8px;}
+.cta a{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:var(--r-lg); background:var(--accent); color:var(--bg); text-decoration:none; font-weight:900;}
+.note{margin:14px auto 0; text-align:center; color:#64748b; font-weight:800; font-size:11px}
+.modal{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; opacity:0; transition:opacity .25s; padding:0 10px 10px;}
+.modal.show{pointer-events:auto; opacity:1}
+.scrim{position:absolute; inset:0; background:rgba(0,0,0,.7); opacity:0; transition:.25s;}
+.modal.show .scrim{opacity:1}
+.sheet{
+  position:relative; width:100%; max-width:520px;
+  background:rgba(30,41,59,.85);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border:1px solid rgba(71,85,105,.4); border-bottom:none;
+  border-radius:var(--r-lg) var(--r-lg) 0 0; box-shadow:0 -18px 46px rgba(0,0,0,.5);
+  transform:translateY(100%); opacity:.98;
+  transition:transform .45s cubic-bezier(.22,.9,.24,1);
+  display:flex; flex-direction:column;
+}
+.modal.show .sheet{transform:translateY(0)}
+.drag{height:16px; display:flex; justify-content:center; align-items:center}
+.drag:after{content:""; width:56px; height:5px; border-radius:999px; background:rgba(148,163,184,.3)}
+.head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px 8px}
+.title{font-size:14px; font-weight:900; color:var(--ink); display:flex; align-items:center; gap:10px}
+.title img{width:26px; height:26px; border-radius:var(--r-sm);}
+.close{width:34px; height:34px; border-radius:var(--r-md); border:none; cursor:pointer; background:var(--danger); color:#fff; font-weight:900; font-size:16px;}
+.panel{padding:0 14px 14px}
+.viewer{width:100%; aspect-ratio:3/4; border-radius:var(--r-md); overflow:hidden; background:#fff}
+.viewer iframe{width:100%; height:100%; border:0}
+.meta{display:flex; justify-content:space-between; gap:10px; margin-top:10px; font-size:12px; font-weight:900;}
+.result{min-height:42px; text-align:center; margin-top:10px; padding:10px; border-radius:10px; background:#1e293b; border:1px dashed #475569; font-weight:900; color:var(--ink); opacity:0; transition:.4s}
+.result.show{opacity:1}
+.word{font-size:18px; font-weight:900;}
+.controls{display:flex; gap:10px; margin-top:10px}
+.action{flex:1; height:44px; border-radius:10px; border:none; cursor:pointer; font-weight:900}
+.action.primary{background:var(--accent); color:var(--bg)}
+.action.secondary{background:#475569; color:var(--ink)}
+.toast{position:fixed; top:10px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; opacity:0; pointer-events:none; transition:.28s; z-index:80}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(6px)}
+@media (max-width:460px){
+  :root{--card-w:150px; --gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <img src="https://i.ibb.co/VcWgp8mh/x.jpg" />
+      <h1>Apkmodderkings</h1>
+    </div>
+    <div class="actions">
+      <div class="chip"><span class="dot"></span>Haptics</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="q" placeholder="Search apps…">
+    </div>
+    <button class="btn ghost" id="sort"><span class="dot"></span>Sort A→Z</button>
+    <span class="pill">Minimal • V4</span>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="card" data-name="55 Club" onclick="openModal('55 Club','https://www.in979.in/#/register?invitationCode=83221522037','https://i.ibb.co/pvXx2ZBR/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/pvXx2ZBR/x.jpg" />
+      <div class="card-title">55 Club</div>
+      <div class="badge">OPEN</div>
+    </div>
+
+    <div class="card" data-name="82 Lottery" onclick="openModal('82 Lottery','https://82lottery9.com/#/register?invitationCode=14244992621','https://i.ibb.co/RpW3GYRk/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/RpW3GYRk/x.jpg" />
+      <div class="card-title">82 Lottery</div>
+      <div class="badge">OPEN</div>
+    </div>
+
+    <div class="card" data-name="Bdgwin" onclick="openModal('Bdgwin','https://bdgwin.cc/#/register?invitationCode=372171400520','https://i.ibb.co/Gv4cCLRd/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/Gv4cCLRd/x.jpg" />
+      <div class="card-title">Bdgwin</div>
+      <div class="badge">OPEN</div>
+    </div>
+
+    <div class="card" data-name="Big Daddy" onclick="openModal('Big Daddy','https://bdg-4.com/#/register?invitationCode=b7yIo501953','https://i.ibb.co/VWKvPtmT/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/VWKvPtmT/x.jpg" />
+      <div class="card-title">Big Daddy</div>
+      <div class="badge">OPEN</div>
+    </div>
+
+    <div class="card" data-name="91 Club" onclick="openModal('91 Club','https://91777.in/#/register?invitationCode=111355811375','https://i.ibb.co/LDLB7gCD/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/LDLB7gCD/x.jpg" />
+      <div class="card-title">91 Club</div>
+      <div class="badge">OPEN</div>
+    </div>
+
+    <div class="card" data-name="Tiranga" onclick="openModal('Tiranga','https://www.tirangaclub.org/#/register?invitationCode=357811313367','https://i.ibb.co/LzrzcJG2/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/LzrzcJG2/x.jpg" />
+      <div class="card-title">Tiranga</div>
+      <div class="badge">OPEN</div>
+    </div>
+
+    <div class="card" data-name="Bharat Club" onclick="openModal('Bharat Club','https://bharatclub.bet/#/register?invitationCode=884382272723','https://i.ibb.co/Zp5GT8G9/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/Zp5GT8G9/x.jpg" />
+      <div class="card-title">Bharat Club</div>
+      <div class="badge">OPEN</div>
+    </div>
+
+    <div class="card" data-name="Big Mumbai" onclick="openModal('Big Mumbai','https://bigmumbai7.com/#/register?invitationCode=231142312313','https://i.ibb.co/7Jf11hj1/x.jpg')">
+      <img class="icon" src="https://i.ibb.co/7Jf11hj1/x.jpg" />
+      <div class="card-title">Big Mumbai</div>
+      <div class="badge">OPEN</div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <a href="https://t.me/apkmodderkings" target="_blank" rel="noopener"><span class="tg"></span>Join Telegram</a>
+  </div>
+  <div class="note">Dark • Minimal • Clean • Emerald Accent</div>
+</div>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="scrim" onclick="closeModal()"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="drag"></div>
+    <div class="head">
+      <div class="title">
+        <img id="dIcon" src="" alt="" />
+        <span id="dialogTitle">Prediction Panel</span>
+      </div>
+      <button class="close" id="closeBtn">×</button>
+    </div>
+
+    <div class="panel">
+      <div class="viewer">
+        <iframe id="frame" title="Signup"></iframe>
+      </div>
+
+      <div class="meta">
+        <div class="period" id="period">Period: —</div>
+        <div class="timer" id="timer">Next in 00:00</div>
+      </div>
+
+      <div class="result" id="result"><span class="word" id="word">—</span></div>
+
+      <div class="controls">
+        <button class="action primary" id="predict" onclick="predictResult()">Predict</button>
+        <button class="action secondary" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast">Ready</div>
+
+<script>
+const modal=document.getElementById('modal');
+const frame=document.getElementById('frame');
+const dialogTitle=document.getElementById('dialogTitle');
+const dIcon=document.getElementById('dIcon');
+const closeBtn=document.getElementById('closeBtn');
+const periodEl=document.getElementById('period');
+const timerEl=document.getElementById('timer');
+const resultEl=document.getElementById('result');
+const wordEl=document.getElementById('word');
+const toast=document.getElementById('toast');
+const q=document.getElementById('q');
+const grid=document.getElementById('grid');
+const sortBtn=document.getElementById('sort');
+let sortAsc=true;
+
+function toastMsg(msg){
+  toast.textContent=msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),1800);
+}
+
+function openModal(name, link, icon){
+  dialogTitle.textContent = name + ' • Prediction Panel';
+  dIcon.src = icon || dIcon.src;
+  frame.src = link;
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  toastMsg('Opened ' + name);
+}
+function closeModal(){
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden','true');
+}
+closeBtn.addEventListener('click', closeModal);
+
+/* ✅ Updated BIG/SMALL Logic Sum >= 7 = BIG */
+function updatePeriod(){
+  const now=new Date();
+  const y=now.getUTCFullYear();
+  const m=String(now.getUTCMonth()+1).padStart(2,'0');
+  const d=String(now.getUTCDate()).padStart(2,'0');
+  const minutes=now.getUTCHours()*60+now.getUTCMinutes();
+  const period=`${y}${m}${d}1000${10001+minutes}`;
+  periodEl.textContent='Period: '+period;
+
+  const lastTwo=period.slice(-2);
+  let sum=[...lastTwo].reduce((a,b)=>a+parseInt(b),0);
+  if(sum>9) sum=[...String(sum)].reduce((a,b)=>a+parseInt(b),0);
+
+  const word = sum >= 7 ? 'BIG' : 'SMALL';
+
+  wordEl.textContent=word;
+  resultEl.classList.add('show');
+  
+  const sec=now.getUTCSeconds();
+  const remaining=60-sec;
+  timerEl.textContent='Next in 00:'+String(remaining).padStart(2,'0');
+}
+setInterval(updatePeriod,1000);
+updatePeriod();
+
+q.addEventListener('input',()=>{
+  const s=q.value.toLowerCase().trim();
+  [...grid.children].forEach(card=>{
+    const nm=(card.getAttribute('data-name')||'').toLowerCase();
+    card.style.display=nm.includes(s)?'':'none';
+  })
+});
+sortBtn.addEventListener('click',()=>{
+  const cards=[...grid.children];
+  cards.sort((a,b)=>{
+    const A=a.getAttribute('data-name').toLowerCase();
+    const B=b.getAttribute('data-name').toLowerCase();
+    return sortAsc?A.localeCompare(B):B.localeCompare(A);
+  });
+  sortAsc=!sortAsc;
+  sortBtn.innerHTML=`<span class="dot"></span>Sort ${sortAsc?'A→Z':'Z→A'}`;
+  cards.forEach(c=>grid.appendChild(c));
+  toastMsg('Sorted');
+});
+
+function predictResult(){
+  toastMsg('Prediction Triggered');
+}
+</script>
+
+</body>
+</html>
